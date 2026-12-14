@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Боярская вотчина — тренажёр по истории, 7 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EBD8; --card:#FBF6EA; --ink:#2B2118; --muted:#5E4E3A; --red:#7A1E14; --ochre:#A8711F;
+  --line:#D2BE96; --ok:#3F6B2E; --bad:#9A2A1C;
+  --font-display:'Alegreya','Georgia',serif; --font-body:'Alegreya Sans','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--line);padding-bottom:10px}
+header.top h1{font-family:var(--font-display);color:var(--red);font-size:28px;margin:0;line-height:1.15}
+header.top .sub{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.stat .val{font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.1}
+.stat .delta{font-size:14px;font-weight:700;margin-left:6px}
+.delta.up{color:var(--ok)} .delta.down{color:var(--bad)}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:4px}
+.bar{height:12px;border-radius:6px;background:#E6D8BA;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;transition:width .6s ease}
+#mVot i{background:var(--ochre)} #mKiev i{background:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 0 rgba(43,33,24,.06)}
+.gen{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ochre);margin-bottom:4px}
+.card h2{font-family:var(--font-display);color:var(--red);font-size:26px;margin:0 0 10px;line-height:1.2}
+.scene{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.scene.noimg{grid-template-columns:1fr}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);font-style:italic;margin-top:6px;line-height:1.35}
+figcaption a{color:var(--muted)}
+.story p{margin:0 0 10px}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+button{font-family:var(--font-body);font-size:16px;cursor:pointer}
+.choice{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);transition:border-color .15s, transform .1s}
+.choice:hover:not(:disabled){border-color:var(--ochre)}
+.choice:active:not(:disabled){transform:translateY(1px)}
+.choice b{display:block;font-size:17px}
+.choice span{font-size:15px;color:var(--muted)}
+.choice:disabled{cursor:default;opacity:.55}
+.choice.picked{opacity:1;border-color:var(--red);background:#FFF8EC}
+.choice.right{opacity:1;border-color:var(--ok);background:#EEF5E8}
+.choice.wrong{opacity:1;border-color:var(--bad);background:#FBEAE6}
+.outcome{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ochre);background:#F7EEDB;border-radius:0 8px 8px 0}
+.outcome h3, .quiz h3{margin:0 0 6px;font-size:18px}
+.quiz{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.quiz .q{font-weight:700;margin-bottom:8px}
+.expl{margin-top:10px;font-size:16px}
+.expl.ok{color:var(--ok)} .expl.no{color:var(--bad)}
+.primary{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;margin-top:16px}
+.primary:hover{background:#651810}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--ink)}
+table.harv{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+table.harv th, table.harv td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.harv th{background:#EFE2C6}
+.pool, .seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:1.5px dashed var(--line);border-radius:10px;margin:8px 0}
+.seq{flex-direction:column;background:#fff}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.seq .chip{display:flex;gap:10px;align-items:center;text-align:left;width:100%}
+.seq .chip em{font-style:normal;font-weight:700;color:var(--red);min-width:22px}
+.chip.right{border-color:var(--ok);background:#EEF5E8} .chip.wrong{border-color:var(--bad);background:#FBEAE6}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.result-grid .stat .val{font-size:28px}
+.progress{display:flex;gap:6px;margin:6px 0 0}
+.progress i{flex:1;height:5px;border-radius:3px;background:#E6D8BA}
+.progress i.done{background:var(--ochre)} .progress i.now{background:var(--red)}
+footer{margin-top:22px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+label.namebox{display:block;margin-top:14px;font-weight:700;color:var(--muted);font-size:15px}
+label.namebox input{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label.namebox input:focus{outline:none;border-color:var(--ochre)}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.rank{margin:14px 0;padding:16px 18px;border:2px solid var(--ochre);border-radius:12px;background:#FFF8EC;text-align:center}
+.rank .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ochre);font-weight:700}
+.rank .ttl{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--red);line-height:1.15;margin:4px 0}
+.rank p{margin:4px 0 0;font-size:16px}
+.rank .hist{font-size:14px;color:var(--muted);font-style:italic}
+.sendst{margin-top:10px;font-size:14px;color:var(--muted)}
+@media (max-width:700px){
+  .scene{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meters{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  header.top h1{font-size:24px}
+  .card{padding:16px}
+  .card h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Боярская вотчина</h1>
+      <div class="sub">Тренажёр: как пашня привела к вотчинам, а вотчины — к раздробленности Руси</div>
+    </div>
+    <div class="sub" id="stepInfo"></div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <div class="meters">
+    <div class="meter" id="mVot"><div class="lbl"><span>Сила вотчины</span><span id="vVot"></span></div><div class="bar"><i></i></div></div>
+    <div class="meter" id="mKiev"><div class="lbl"><span>Зачем роду Киев?</span><span id="vKiev"></span></div><div class="bar"><i></i></div></div>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <main id="app" style="margin-top:14px"></main>
+
+  <footer>
+    Модель условная: числа придуманы для игры, а события, термины и нормы Русской правды — настоящие.
+    Иллюстрации — миниатюры Радзивилловской летописи (конец XV в.) и фото с <a href="https://commons.wikimedia.org/wiki/Category:Miniatures_from_Radzivill_Chronicle" target="_blank" rel="noopener">Викисклада</a>.
+  </footer>
+</div>
+
+<script>
+const S0 = { grain: 5, people: 2, zakupy: 0, land: 0, vot: 5, kiev: 95, score: 0, maxScore: 0, plough: false, tiun: false, left: false, route: null, log: [] };
+let S, idx, stage, lastDelta = {};
+let PLAYER = '';
+// URL веб-приложения Google Apps Script (оканчивается на /exec). Пусто — запись в таблицу отключена.
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycby7mWSUnor6Acn3IyH8DEz_JLx31is4AutOCqxmiJpGuogZUFTzaU2PKgdX51qBc9M1wg/exec';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RANKS = [
+  { min: 1, t: 'Нестор-летописец', j: 'Всё записал, ничего не перепутал. Даже игумен Киево-Печерского монастыря не нашёл бы, к чему придраться.', h: 'Нестор — монах Киево-Печерского монастыря, которому приписывают «Повесть временных лет» (начало XII в.).' },
+  { min: 0.85, t: 'Тысяцкий', j: 'Командуешь городским ополчением и знаешь тему почти до мелочей. Одна ошибка — и вече немного пошумело.', h: 'Тысяцкий — глава городского ополчения, а в Новгороде и важный выборный чиновник.' },
+  { min: 0.7, t: 'Боярин с вотчиной', j: 'Своя земля, свой тиун и ключи от кладовых. Иногда путаешь детали, но хозяйство держишь крепко.', h: 'Бояре-вотчинники стали опорой местных князей — отсюда и раздробленность.' },
+  { min: 0.55, t: 'Княжий дружинник', j: 'Служишь исправно, но в причинах раздробленности разобрался не до конца. Пора остаться дома и вникнуть в хозяйство.', h: 'Дружинники жили при князе и кормились данью — пока не получили землю.' },
+  { min: 0.4, t: 'Отрок', j: 'Младший дружинник: меч уже дали, а ум ещё не прибавили. Подай князю воды и перечитай лекцию.', h: '«Отроки» и «гриди» — младшие члены княжеской дружины.' },
+  { min: 0.25, t: 'Закуп', j: 'Взял знания в долг, а отработать не успел. Верни купу — повтори тему.', h: 'Закуп отрабатывал долг (купу) на земле хозяина. Его положение описано в Русской Правде.' },
+  { min: 0, t: 'Беглый закуп', j: 'Сбежал от темы, не расплатившись. По Русской Правде за это можно угодить в обельные холопы, так что вернись и перечитай.', h: 'Закуп, бежавший от господина без расплаты, становился обельным холопом.' }
+];
+function getRank(sc, mx) { const r = mx ? sc / mx : 0; return RANKS.find(x => r >= x.min - 1e-9) || RANKS[RANKS.length - 1]; }
+
+const IMG = {
+  yaroslav: { src: 'img/yaroslav.jpg', cap: 'Ярослав Мудрый строит город. Миниатюра Радзивилловской летописи, конец XV в. Общественное достояние.', url: 'https://commons.wikimedia.org/wiki/File:Radz-kyiv-yaroslav.jpg' },
+  workers: { src: 'img/workers.jpg', cap: 'Люди за работой. Миниатюра Радзивилловской летописи, конец XV в. Общественное достояние.', url: 'https://commons.wikimedia.org/wiki/File:Radzivill_Chronicle_workers.jpg' },
+  vasilko2: { src: 'img/vasilko2.jpg', cap: 'Княжеские палаты: князья совещаются, слуги исполняют приказы. Радзивилловская летопись, конец XV в., CC BY-SA 4.0.', url: 'https://commons.wikimedia.org/wiki/File:Conversation_between_Davyd_Igorevich_Volynsky_and_Vasilko_Rostislavich_Terebovskiy_in_the_chambers_of_Svyatopolk_Izyaslavich_of_Kiev;_imposing_fetters_on_Vasilko.jpg' },
+  monomakh: { src: 'img/monomakh.jpg', cap: 'Владимир Мономах вручает сыну Андрею меч и отправляет его княжить во Владимир-Волынский. Радзивилловская летопись, конец XV в., CC BY-SA 4.0.', url: 'https://commons.wikimedia.org/wiki/File:%D0%92%D1%80%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%BC_%D0%92%D1%81%D0%B5%D0%B2%D0%BE%D0%BB%D0%BE%D0%B4%D0%BE%D0%B2%D0%B8%D1%87%D0%B5%D0%BC_%D0%9C%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%85%D0%BE%D0%BC_%D0%BA%D0%BD%D1%8F%D0%B6%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B5%D1%87%D0%B0_%D0%BA%D0%B0%D0%BA_%D0%B7%D0%BD%D0%B0%D0%BA%D0%B0_%D0%B2%D0%BB%D0%B0%D1%81%D1%82%D0%B8_%D1%81%D0%B2%D0%BE%D0%B5%D0%BC%D1%83_%D1%81%D1%8B%D0%BD%D1%83,_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8E_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D1%83.jpg' },
+  cumans: { src: 'img/cumans.jpg', cap: 'Половецкие вежи (кибитки). Миниатюра Радзивилловской летописи, конец XV в. Общественное достояние.', url: 'https://commons.wikimedia.org/wiki/File:Radzivill_Chronicle_Cumans.jpg' },
+  uspensky: { src: 'img/uspensky.jpg', cap: 'Успенский собор во Владимире (1158–1160) — так богатела и строилась своя столица. Фото: Mikhey77777, CC BY-SA 4.0.', url: 'https://commons.wikimedia.org/wiki/File:%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80,_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80.jpg' },
+  kiev1169: { src: 'img/kiev1169.jpg', cap: 'Взятие Киева войском Андрея Боголюбского в 1169 году. Миниатюра Радзивилловской летописи, конец XV в. Общественное достояние.', url: 'https://commons.wikimedia.org/wiki/File:Siege_of_Kiev1169.jpg' }
+};
+
+// урожай с пашни каждый ход
+function harvest() {
+  if (S.left || !S.land) return 0;
+  let h = S.plough ? 4 : 2;
+  h += S.zakupy;               // каждый закуп даёт +1
+  if (S.people + S.zakupy >= 5) h += S.tiun ? 2 : -2; // без управляющего часть хлеба теряется
+  return h;
+}
+
+const ROUNDS = [
+  {
+    gen: 'Поколение 1 · дед · XI век', title: 'Дружинник при князе', img: 'yaroslav',
+    story: [
+      'Твой дед — княжеский дружинник. Своей земли у него нет: он живёт там, где живёт князь, и кормится с дани.',
+      'Каждую зиму князь с дружиной объезжает подвластные земли и собирает дань. Часть её достаётся дружинникам.'
+    ],
+    choices: [
+      { t: 'Ехать с князем за данью', d: 'Верная служба — верный доход', eff: { grain: +4 }, out: 'Дед вернулся с долей дани: хлеб, меха, мёд. Но весь доход зависит от князя: погибнет князь или уйдёт в другой город — пропадёт и доход.' },
+      { t: 'Остаться дома', d: 'Отдохнуть от походов', eff: { grain: +1 }, out: 'Без службы доход почти пропал. Дружинник без князя — никто: земли нет, кормиться нечем.' }
+    ],
+    quiz: { q: 'Как называли зимний объезд князем подвластных земель для сбора дани?', a: ['Полюдье', 'Вира', 'Купа', 'Вече'], r: 0,
+      e: 'Полюдье — объезд земель князем с дружиной для сбора дани. Вира — штраф за убийство, купа — долг закупа, вече — народное собрание.' }
+  },
+  {
+    gen: 'Поколение 1 · дед · XI век', title: 'Князь жалует село', img: 'workers',
+    story: [
+      'За верную службу князь дал деду село с землёй. Теперь нужно решить, как её обрабатывать.',
+      '<b>Подсека:</b> выжечь лес, зола удобрит землю. Первый урожай богатый, но через 2–3 года земля истощается, и надо уходить на новое место.',
+      '<b>Постоянная пашня:</b> рало или плуг, поле иногда оставляют отдыхать под паром. Урожай скромнее, но каждый год, и уходить с поля не нужно.'
+    ],
+    choices: [
+      { t: 'Подсека', d: 'Быстрый хлеб, потом переезд', eff: { grain: +8, vot: +5 }, set: { land: 1, plough: false },
+        table: [6, 2, 0], out: 'За три года: 6 + 2 + 0 = 8 мешков хлеба. Земля истощилась, лес надо выжигать заново, а село не растёт. Сыновья деда перейдут на постоянную пашню.' },
+      { t: 'Постоянная пашня', d: 'Меньше, но каждый год', eff: { grain: +12, vot: +20, people: +1 }, set: { land: 1, plough: true },
+        table: [4, 4, 4], out: 'За три года: 4 + 4 + 4 = 12 мешков хлеба. Поле никуда не делось, рядом строятся дворы, к деду приходят новые работники. Земля стала главным богатством рода.' }
+    ],
+    after: s => { s.plough = true; },
+    quiz: { q: 'Почему постоянная пашня «привязывала» хозяина к одному месту?', a: ['Поле давало урожай год за годом, его нельзя было бросить', 'Князь запрещал переезжать', 'Пашня была только в Киеве', 'Пахать можно было лишь зимой'], r: 0,
+      e: 'Обработанное поле, дворы и люди — это богатство, которое нельзя увезти с собой. Хозяин становится оседлым и думает прежде всего о своей земле.' }
+  },
+  {
+    gen: 'Поколение 2 · отец · рубеж XI–XII веков', title: 'Неурожай у соседей', img: 'vasilko2',
+    story: [
+      'Пришёл голодный год. Соседи-смерды — свободные общинники — остались без хлеба. Двое приходят к твоему отцу и просят в долг.',
+      'Кто берёт у господина купу (ссуду) и отрабатывает её на его земле, тот становится <b>закупом</b>.'
+    ],
+    choices: [
+      { t: 'Дать купу', d: 'Хлеб в долг — работники на поле', eff: { grain: -4, zakupy: +2, vot: +15, kiev: -5 }, out: 'Два закупа пашут твою землю, пока не вернут долг. Хозяйство растёт, а вчерашние свободные люди теперь зависят от твоего рода.' },
+      { t: 'Отказать', d: 'Сохранить запасы', eff: { vot: +3 }, out: 'Соседи ушли кормиться к другому боярину и стали его закупами. Твоё поле осталось без рук. В голодные годы так богатели те, у кого был запас хлеба.' }
+    ],
+    quiz: { q: 'Что, по Пространной редакции Русской правды, грозило закупу, если он бежал от господина, не расплатившись?', a: ['Он становился полным (обельным) холопом', 'Ему прощали долг', 'Его делали дружинником', 'Ничего, закуп мог уходить когда хочет'], r: 0,
+      e: 'Бежавший закуп становился обельным холопом. Но если он открыто уходил искать денег или шёл к князю жаловаться на обиду от господина, холопом его делать не разрешалось.' }
+  },
+  {
+    gen: 'Поколение 2 · отец · начало XII века', title: 'Кому управлять хозяйством?', img: 'workers',
+    story: [
+      'Вотчина разрослась: поля, амбары, скот, челядь, закупы. Одному хозяину за всем не уследить.',
+      'Можно поставить <b>тиуна</b> — управляющего, который распоряжается работами и судит мелкие споры, и <b>ключника</b> — он хранит ключи от кладовых и ведёт запасы.'
+    ],
+    choices: [
+      { t: 'Поставить тиуна и ключника', d: 'Платить им, но наладить порядок', eff: { grain: -2, vot: +15 }, set: { tiun: true }, out: 'Тиун распределяет работы, ключник считает каждый мешок. Урожай теперь выше. У вотчины появилось своё управление — почти как маленькое княжество.' },
+      { t: 'Управлять самому', d: 'Сэкономить', eff: { vot: +3 }, set: { tiun: false }, out: 'Без управляющих часть хлеба растащили, работы шли как попало. Большая вотчина без тиуна теряет доход каждый год.' }
+    ],
+    quiz: { q: 'Кто из них хранил ключи от кладовых и вёл запасы хозяина?', a: ['Ключник', 'Тиун', 'Рядович', 'Смерд'], r: 0,
+      e: 'Ключник ведал кладовыми и запасами, тиун — управлял хозяйством. По Пространной правде, кто без договора (ряда) становился тиуном или ключником у господина, тот сам становился холопом.' }
+  },
+  {
+    gen: 'Поколение 3 · ты · XII век', title: 'Князя переводят в другой город', img: 'monomakh',
+    story: [
+      'По «лесенке» Ярослава умер старший князь, и твой князь поднимается на ступень выше — переезжает княжить в другой город. Дружина должна ехать с ним.',
+      'Но у тебя здесь вотчина: поля, амбары, работники. Её не увезёшь.'
+    ],
+    choices: [
+      { t: 'Уехать с князем', d: 'Остаться при дворе и дани', eff: { grain: +4, vot: -30, kiev: +10 }, set: { left: true, zakupy: 0 }, out: 'Ты получил долю дани, но вотчина без хозяина пришла в упадок: закупы разбежались, поля зарастают. Большинство бояр поступали наоборот: оставались на своей земле.' },
+      { t: 'Остаться в своей вотчине', d: 'Земля дороже службы', eff: { vot: +15, kiev: -25 }, out: 'Ты остался. Новый князь, пришедший по очереди, здесь чужой: завтра и он уйдёт выше. Боярам всё больше нужен свой, местный князь, который не будет никуда уходить и станет защищать их земли.' }
+    ],
+    quiz: { q: 'Почему боярам-вотчинникам было невыгодно, что князья переходили из города в город по старшинству?', a: ['Временный князь не заботился о местных землях, а бояре не могли уехать от своих вотчин', 'Бояре хотели сами стать киевскими князьями', 'Князья отбирали у бояр всех закупов', 'Лествичный порядок запрещал пашню'], r: 0,
+      e: 'Вотчинник привязан к земле, а князь по «лесенке» был в городе временным. Бояре стали поддерживать князя, который останется в их земле навсегда и передаст её сыновьям.' }
+  },
+  {
+    gen: 'Поколение 3 · ты · XII век', title: 'Путь «из варяг в греки» пустеет', img: 'yaroslav',
+    story: [
+      'Раньше Киев богател на торговле. По Днепру шли ладьи с мехами, воском и мёдом к грекам в Константинополь, а обратно везли вино, ткани и украшения. Путь «из варяг в греки» связывал Балтику с Чёрным морем, и князь с дружиной жили его доходами.',
+      'В XII веке всё меняется. В степи у днепровских порогов грабят караваны половцы. После Крестовых походов оживает торговля через Средиземное море, и купцы всё чаще выбирают другие дороги — через Балтику и по Волге.',
+      'Тиун докладывает: обоз на юг стоит дорого, а вернётся ли он — неизвестно. Что будешь делать?'
+    ],
+    choices: [
+      { t: 'Снарядить обоз по Днепру в Византию', d: 'Старый путь, большой риск', eff: { grain: -3, kiev: +10, vot: -5 }, set: { route: 'old' }, out: 'Обоз ограбили у порогов, часть товара пропала. Старый путь уже не окупает расходов. Киев теряет доходы, на которых когда-то держалось его влияние на всю Русь.' },
+      { t: 'Торговать на местных рынках и по новым путям', d: 'Рынок своей земли, Волга, Балтика', eff: { grain: +2, vot: +15, kiev: -15 }, set: { route: 'new' }, out: 'Товары идут на рынок своего города и по новым дорогам. Выгода остаётся у тебя и у местного князя, а Киев больше не получает прежних доходов с днепровской торговли. Чем слабее путь «из варяг в греки», тем меньше причин держаться за Киев.' }
+    ],
+    quiz: { q: 'Что ослабило значение пути «из варяг в греки» в XII веке?', a: ['Появились другие торговые пути, а на Днепре было опасно из-за половцев', 'Князь запретил торговлю с Византией', 'Днепр обмелел и перестал быть судоходным', 'Новгород закрыл выход на Балтику'], r: 0,
+      e: 'После Крестовых походов оживились пути через Средиземное море, купцы стали чаще ходить через Балтику и по Волге, а половцы грабили караваны на юге. Киев терял торговые доходы и значение центра — это ещё одна причина раздробленности.' }
+  },
+  {
+    gen: 'Поколение 3 · ты · XII век', title: 'Киев требует хлеба и людей', img: 'cumans',
+    story: [
+      'Из Киева пришёл приказ: дать хлеба и людей в дальний поход в степь, против половцев, которые грабят южные земли.',
+      'А твой местный князь предлагает другое: потратить хлеб на новую крепость и храм в своей столице. Половцы до вас доходят редко, а свою землю надо укреплять.'
+    ],
+    choices: [
+      { t: 'Отдать Киеву', d: 'Общее дело всей Руси', eff: { grain: -4, people: -1, kiev: +10, vot: -5 }, out: 'Хлеб и люди ушли далеко на юг. Поход был нужен, но для твоей вотчины — это только расходы. Многие бояре на твоём месте спрашивали: зачем нам платить Киеву?' },
+      { t: 'Поддержать своего князя', d: 'Крепость и храм дома', eff: { grain: -2, vot: +20, kiev: -30 }, out: 'В твоей земле вырастают стены и белокаменный храм. Своя столица богатеет и всё меньше слушает Киев. Так земли и становились самостоятельными.' }
+    ],
+    quiz: { q: 'Почему натуральное хозяйство делало земли независимыми от Киева?', a: ['Всё нужное производили на месте, и торговать с другими землями было необязательно', 'Киев запрещал торговлю', 'Хлеб можно было купить только в Киеве', 'В землях не было своих городов'], r: 0,
+      e: 'При натуральном хозяйстве каждая вотчина и каждая земля сама себя кормила. Киев был нужен всё меньше — разве что для общей защиты.' }
+  }
+];
+
+const CHAIN = ['Переход к постоянной пашне', 'Оседлость: земля стала главным богатством', 'Рост боярских вотчин и зависимых людей', 'Боярам нужен свой местный князь', 'Ослабление пути «из варяг в греки»: Киев теряет торговые доходы', 'Земли кормят себя сами и не нуждаются в Киеве', 'Феодальная раздробленность'];
+
+const $ = s => document.querySelector(s);
+const clamp = v => Math.max(0, Math.min(100, v));
+
+function renderStats() {
+  const items = [['grain', 'Хлеб, мешков'], ['people', 'Люди рода и челядь'], ['zakupy', 'Закупы'], ['land', 'Вотчина']];
+  $('#stats').innerHTML = items.map(([k, l]) => {
+    let v = S[k];
+    if (k === 'land') v = S.left ? 'в упадке' : (S.land ? (S.tiun ? 'с тиуном' : 'есть') : 'нет');
+    const d = lastDelta[k];
+    const dh = d ? `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</span>` : '';
+    return `<div class="stat"><div class="lbl">${l}</div><div class="val">${v}${dh}</div></div>`;
+  }).join('');
+  $('#mVot i').style.width = clamp(S.vot) + '%'; $('#vVot').textContent = clamp(S.vot) + ' / 100';
+  $('#mKiev i').style.width = clamp(S.kiev) + '%'; $('#vKiev').textContent = clamp(S.kiev) + ' / 100';
+  const total = ROUNDS.length + 1;
+  $('#progress').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'now' : ''}"></i>`).join('');
+  $('#stepInfo').textContent = idx < ROUNDS.length ? `Ход ${idx + 1} из ${total}` : idx === ROUNDS.length ? `Ход ${total} из ${total}` : 'Итоги';
+}
+
+function apply(eff) {
+  lastDelta = {};
+  for (const [k, v] of Object.entries(eff)) {
+    S[k] = k === 'vot' || k === 'kiev' ? clamp(S[k] + v) : Math.max(0, S[k] + v);
+    if (k !== 'vot' && k !== 'kiev') lastDelta[k] = (lastDelta[k] || 0) + v;
+  }
+}
+
+function fig(k) {
+  const im = IMG[k];
+  return `<figure><img src="${im.src}" alt="${im.cap}" loading="lazy"><figcaption>${im.cap} <a href="${im.url}" target="_blank" rel="noopener">Викисклад</a></figcaption></figure>`;
+}
+
+function start() {
+  S = JSON.parse(JSON.stringify(S0)); idx = -1; lastDelta = {};
+  renderStats();
+  $('#app').innerHTML = `<section class="card"><div class="scene">
+    <div class="story">
+      <span class="gen">Как играть</span>
+      <h2>Проведи боярский род через три поколения</h2>
+      <p>Ты управляешь родом дружинника с XI по XII век. На каждом ходу выбирай, как поступить, и следи за двумя шкалами:</p>
+      <p><b>Сила вотчины</b> — насколько богата и самостоятельна твоя земля.<br><b>Зачем роду Киев?</b> — насколько ты ещё зависишь от киевского князя.</p>
+      <p>После каждого решения ответь на вопрос. В конце собери цепочку причин раздробленности. Всего можно набрать ${ROUNDS.length + 1} баллов.</p>
+      <label class="namebox">Фамилия и имя, класс<input id="pname" type="text" maxlength="60" placeholder="Например: Иванов Пётр, 7Б" autocomplete="name" value="${esc(PLAYER)}"></label>
+      <button class="primary" id="go" disabled>Начать</button>
+    </div>${fig('uspensky')}</div></section>`;
+  const pn = $('#pname'), go = $('#go');
+  const chk = () => { go.disabled = pn.value.trim().length < 3; };
+  pn.oninput = chk; chk();
+  pn.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+  go.onclick = () => { PLAYER = pn.value.trim().replace(/\s+/g, ' '); idx = 0; round(); };
+}
+
+function round() {
+  const R = ROUNDS[idx];
+  renderStats();
+  $('#app').innerHTML = `<section class="card"><div class="scene">
+    <div class="story">
+      <span class="gen">${R.gen}</span>
+      <h2>${R.title}</h2>
+      ${R.story.map(p => `<p>${p}</p>`).join('')}
+      <div class="choices" id="choices">${R.choices.map((c, i) => `<button class="choice" data-i="${i}"><b>${c.t}</b><span>${c.d}</span></button>`).join('')}</div>
+      <div id="after"></div>
+    </div>${fig(R.img)}</div></section>`;
+  document.querySelectorAll('#choices .choice').forEach(b => b.onclick = () => choose(+b.dataset.i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function choose(i) {
+  const R = ROUNDS[idx], c = R.choices[i];
+  document.querySelectorAll('#choices .choice').forEach((b, j) => { b.disabled = true; if (j === i) b.classList.add('picked'); });
+  apply(c.eff);
+  if (c.set) Object.assign(S, c.set);
+  // урожай текущего хода (со 3-го хода, если вотчина в порядке)
+  let hText = '';
+  if (idx >= 2) {
+    const h = harvest();
+    if (h) { S.grain += h; lastDelta.grain = (lastDelta.grain || 0) + h; hText = `<p class="note">Урожай с твоей пашни в этом поколении: +${h} мешков${S.zakupy ? ` (в том числе работа закупов: +${S.zakupy})` : ''}${S.people + S.zakupy >= 5 && !S.tiun ? '; без тиуна часть хлеба потеряна' : ''}.</p>`; }
+    else if (S.left) hText = `<p class="note">Вотчина без хозяина не дала урожая.</p>`;
+  }
+  if (R.after) R.after(S);
+  S.log.push(c.t);
+  renderStats();
+  const table = c.table ? `<table class="harv"><tr><th>Год</th><th>1-й</th><th>2-й</th><th>3-й</th><th>Итого</th></tr><tr><td>Мешков</td>${c.table.map(x => `<td>${x}</td>`).join('')}<td><b>${c.table.reduce((a, b) => a + b, 0)}</b></td></tr></table>` : '';
+  const Q = R.quiz; S.maxScore++;
+  const order = shuffle(Q.a.map((_, k) => k));
+  $('#after').innerHTML = `<div class="outcome"><h3>Что вышло</h3>${table}<p style="margin:0">${c.out}</p>${hText}</div>
+    <div class="quiz"><h3>Проверь себя</h3><div class="q">${Q.q}</div>
+    <div class="choices" id="qa">${order.map(k => `<button class="choice" data-k="${k}">${Q.a[k]}</button>`).join('')}</div><div id="qe"></div></div>`;
+  document.querySelectorAll('#qa .choice').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  $('#after').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function answer(k) {
+  const Q = ROUNDS[idx].quiz, ok = k === Q.r;
+  if (ok) S.score++;
+  document.querySelectorAll('#qa .choice').forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === Q.r) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
+  $('#qe').innerHTML = `<p class="expl ${ok ? 'ok' : 'no'}"><b>${ok ? 'Верно.' : 'Неверно.'}</b> ${Q.e}</p><button class="primary" id="next">${idx < ROUNDS.length - 1 ? 'Следующий ход' : 'К последнему ходу'}</button>`;
+  $('#next').onclick = () => { idx++; lastDelta = {}; idx < ROUNDS.length ? round() : chain(); };
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let picked = [], pool = [];
+function chain() {
+  renderStats();
+  pool = shuffle(CHAIN.map((_, i) => i));
+  if (pool.every((v, i) => v === i)) pool.reverse();
+  picked = [];
+  $('#app').innerHTML = `<section class="card"><div class="scene">
+    <div class="story">
+      <span class="gen">1132 год</span>
+      <h2>Умер Мстислав Великий — и земли пошли каждая своим путём</h2>
+      <p>Сын Мономаха Мстислав был последним князем, которого слушалась вся Русь. После его смерти в 1132 году княжества начали жить самостоятельно.</p>
+      <p><b>Задание:</b> собери цепочку причин от пашни к раздробленности. Нажимай на карточки по порядку: от первой причины к итогу.</p>
+    </div>${fig('kiev1169')}</div>
+    <div class="note">Карточки:</div><div class="pool" id="pool"></div>
+    <div class="note">Твоя цепочка:</div><div class="seq" id="seq"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="reset">Сбросить</button><button class="primary" id="check" style="margin-top:0" disabled>Проверить</button></div>
+    <div id="ce"></div></section>`;
+  drawChain();
+  $('#reset').onclick = () => { picked = []; drawChain(); };
+  $('#check').onclick = checkChain;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function drawChain(done) {
+  $('#pool').innerHTML = pool.filter(i => !picked.includes(i)).map(i => `<button class="chip" data-i="${i}" ${done ? 'disabled' : ''}>${CHAIN[i]}</button>`).join('') || '<span class="note">Все карточки разложены</span>';
+  $('#seq').innerHTML = picked.map((i, n) => `<div class="chip ${done ? (i === n ? 'right' : 'wrong') : ''}"><em>${n + 1}</em>${CHAIN[i]}</div>`).join('') || '<span class="note">Пока пусто</span>';
+  document.querySelectorAll('#pool .chip').forEach(b => b.onclick = () => { picked.push(+b.dataset.i); drawChain(); });
+  $('#check').disabled = done || picked.length < CHAIN.length;
+}
+function checkChain() {
+  S.maxScore++;
+  const ok = picked.every((v, i) => v === i);
+  if (ok) S.score++;
+  drawChain(true);
+  $('#reset').disabled = true;
+  $('#ce').innerHTML = `<p class="expl ${ok ? 'ok' : 'no'}"><b>${ok ? 'Верно, цепочка собрана.' : 'Есть ошибки.'}</b> Правильный порядок: ${CHAIN.map((t, i) => `${i + 1}) ${t}`).join('; ')}.</p><button class="primary" id="fin">Итоги</button>`;
+  $('#fin').onclick = finish;
+}
+
+function sendResult(res) {
+  const st = $('#sendst');
+  if (!SHEET_URL) { st.textContent = 'Запись в таблицу не подключена: покажи результат учителю.'; return; }
+  st.textContent = 'Отправляю результат учителю…';
+  fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(res) })
+    .then(() => { st.textContent = 'Результат отправлен учителю.'; })
+    .catch(() => { st.innerHTML = 'Не удалось отправить результат. <button class="ghost" id="retry" style="padding:4px 10px">Повторить</button>'; $('#retry').onclick = () => sendResult(res); });
+}
+
+function finish() {
+  idx = ROUNDS.length + 1; lastDelta = {}; renderStats();
+  const sc = S.score, mx = S.maxScore;
+  const mark = sc >= mx ? 5 : sc >= mx - 2 ? 4 : sc >= mx - 4 ? 3 : 2;
+  const rank = getRank(sc, mx);
+  let verdict;
+  if (S.left) verdict = 'Твой род остался при князе и потерял вотчину. Так тоже бывало, но большинство бояр выбирали землю — и именно они стали опорой местных князей.';
+  else if (S.vot >= 70 && S.kiev <= 40) verdict = 'Твой род стал богатым вотчинником, которому Киев почти не нужен. Тысячи таких решений и привели к тому, что Русь распалась на самостоятельные земли.';
+  else verdict = 'Твой род ещё держится за Киев, но вотчина уже стала главным в его жизни. Всё больше бояр вокруг тебя выбирают своего князя и свою землю.';
+  $('#app').innerHTML = `<section class="card">
+    <span class="gen">Итоги</span><h2>История твоего рода: ${esc(PLAYER)}</h2>
+    <div class="result-grid">
+      <div class="stat"><div class="lbl">Баллы</div><div class="val">${sc} из ${mx}</div></div>
+      <div class="stat"><div class="lbl">Отметка</div><div class="val">«${mark}»</div></div>
+      <div class="stat"><div class="lbl">Сила вотчины / Зачем Киев</div><div class="val">${S.vot} / ${S.kiev}</div></div>
+    </div>
+    <div class="rank"><div class="lbl">Твой ранг</div><div class="ttl">${rank.t}</div><p>${rank.j}</p><p class="hist">${rank.h}</p></div>
+    <p>${verdict}</p>
+    ${S.route === 'new' ? '<p>Ты вовремя переключился на новые торговые пути, а значит, Киев перестал быть для твоего рода источником дохода.</p>' : S.route === 'old' ? '<p>Ты держался за старый путь «из варяг в греки», но он уже терял своё значение — и вместе с ним слабел Киев.</p>' : ''}
+    <p class="note">Твои решения: ${S.log.join(' → ')}.</p>
+    <div class="outcome"><h3>Запиши в тетрадь</h3><p style="margin:0">Объясни в 3–4 предложениях: почему боярину-вотчиннику был нужен свой местный князь, а не киевский? Используй слова: <b>вотчина, закуп, тиун, натуральное хозяйство</b>.</p></div>
+    <p class="note">Покажи этот экран учителю. Шкала: ${mx} баллов — «5», ${mx - 2}–${mx - 1} — «4», ${mx - 4}–${mx - 3} — «3», меньше — «2».</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="primary" id="again">Сыграть ещё раз</button><button class="ghost" id="copy" style="margin-top:16px">Скопировать результат</button></div>
+    <div class="sendst" id="sendst"></div>
+  </section>`;
+  $('#again').onclick = start;
+  const res = { name: PLAYER, score: sc, max: mx, mark, rank: rank.t, vot: S.vot, kiev: S.kiev, grain: S.grain, route: S.route === 'new' ? 'новые пути' : S.route === 'old' ? 'старый путь' : '', choices: S.log.join(' → ') };
+  $('#copy').onclick = () => { const t = `${res.name}: ${res.score} из ${res.max}, отметка «${res.mark}», ранг «${res.rank}»`; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('#copy').textContent = 'Скопировано'; }, () => { prompt('Скопируйте результат:', t); }); };
+  sendResult(res);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+start();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
